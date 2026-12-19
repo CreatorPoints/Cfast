@@ -1,12 +1,89 @@
 <!DOCTYPE html>
-<html>
-    <head>
-        <title>Cfast Web IDE</title>
-    </head>
-    <body>
-        <h1>Cfast</h1>
-        <p>Welcome to Cfast, a custom programming language made by @CreatorPoints, which is simple, faster and more efficient!</p>
-        <p>Start typing below, click "Compile", then click "Run"</p>
-        <hr>
-    </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <title>Cfast Web IDE</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="brand">
+                <h1>Cfast</h1>
+                <span class="badge">Web IDE</span>
+            </div>
+            <p class="subtitle">Welcome to Cfast, a custom programming language made by @CreatorPoints, which is simple, faster and more efficient.</p>
+            <p class="hint">Start typing below, click "Compile", then click "Run".</p>
+        </header>
+
+        <section class="toolbar" aria-label="Editor controls">
+            <div class="actions">
+                <button id="cfast-compile" type="button" class="btn btn-compile">Compile</button>
+                <button id="cfast-run" type="button" class="btn btn-run" disabled>Run</button>
+            </div>
+            <div id="cfast-status" class="status" role="status" aria-live="polite"></div>
+        </section>
+
+        <main class="workspace">
+            <section class="pane" aria-labelledby="editor-label">
+                <div class="pane-head">
+                    <label id="editor-label" for="cfast-code">Code</label>
+                    <span class="pane-meta">main.cf</span>
+                </div>
+                <textarea id="cfast-code" class="editor" spellcheck="false" autocomplete="off" autocapitalize="off">&lt;&lt; Try editing this Cfast program &gt;&gt;
+set greeting = "Hello from Cfast!"
+count = 4
+
+printn(greeting)
+loop(count - 1):
+    printn("Loop line")</textarea>
+            </section>
+
+            <section class="pane" aria-labelledby="output-label">
+                <div class="pane-head">
+                    <span id="output-label">Output</span>
+                    <span class="pane-meta">console</span>
+                </div>
+                <pre id="cfast-output" class="output"></pre>
+            </section>
+        </main>
+
+        <details class="reference">
+            <summary>Quick Syntax Reference</summary>
+            <div class="ref-grid">
+                <div>
+                    <h2>Output &amp; Strings</h2>
+                    <ul>
+                        <li><code>print(value)</code> prints without a newline</li>
+                        <li><code>printn(value)</code> prints with a newline</li>
+                        <li><code>+</code> joins strings and variables</li>
+                        <li>Escapes: <code>;n</code> newline, <code>;"</code> quote, <code>;;</code> semicolon</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Variables &amp; Constants</h2>
+                    <ul>
+                        <li><code>name = "value"</code> creates or updates a variable</li>
+                        <li><code>set x = 10</code> creates a constant</li>
+                        <li>Variable names are case-sensitive</li>
+                        <li>Types can change on reassignment</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Comments &amp; Loops</h2>
+                    <ul>
+                        <li><code>&lt;&lt; comment &gt;&gt;</code> single-line or inline</li>
+                        <li>Multiline lines must start with <code>|</code></li>
+                        <li><code>loop(count):</code> repeats indented lines</li>
+                        <li>Supports expressions like <code>loop(count - 1):</code></li>
+                    </ul>
+                </div>
+            </div>
+        </details>
+    </div>
+
+    <script src="cfast.js"></script>
+</body>
 </html>
