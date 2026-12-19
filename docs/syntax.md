@@ -8,15 +8,43 @@ Below are the syntax supported by Cfast (as of the latest version) and their fun
 `print` prints all the content inside the brackets, but doesnt implements new line after it.
 Syntax:
 
-```Cfast
+```
 print("text" + var)
+print(" yes")
 ```
 
 Output: 
 
-```Cfast
-text99
+```
+text99 yes
 ```
 
-> (assuming var holds integer value `99`)
+> (assuming `var` holds integer value `99`)
 
+### `printn()`
+`printn` prints all the content inside the brackets, and implements new line after it.
+Syntax:
+
+```
+printn("text" + var)
+printn(" yes")
+```
+
+Output:
+
+```
+text99
+yes
+```
+
+> (assuming `var` holds integer value `99`)
+
+## Variables
+### `set`
+`set` makes a variable constant, which cant be changed later.
+
+## Commenting
+
+---
+
+This is still WIP.
